@@ -32,7 +32,9 @@ shop = [
     # A price or stock change while someone is checking out: show them the updated cart instead of sending the old one.
     ("saved=true}catch(e){console.warn(e)}\n busy=false;", "saved=true}catch(e){console.warn(e);if(['changed','rate_limited'].includes(e.code)){busy=false;toast(e.code==='changed'?e.message+'. Check your cart and try again.':e.message);openSheet('cart');return}}\n busy=false;"),
 ]
-page('shop.html', 'shop', 'index.html', shop)
+# The public shop can also be added to a phone's home screen.
+page('shop.html', 'shop', 'index.html', shop + [('<script src="/km.js"></script>', '<script>window.KM_APP=1</script><script src="/km.js"></script>\n<link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icon-192.png"><link rel="icon" href="/icon-192.png"><meta name="theme-color" content="#0f5a43"><meta name="apple-mobile-web-app-title" content="Khana Makhana">')])
+for f in (K/'app').iterdir(): shutil.copy(f, REPO['shop']/'public'/f.name)
 page('shop.html', 'admin', 'panel.html', shop)   # the admin app shows this copy inside itself
 page('admin.html', 'admin', 'index.html', [
     ("https://claude.ai/artifact/UfnwdNC1qTD41oLPfRLe8M", SHOP, 3), ("https://claude.ai/artifact/LcEpoPjQSWKbug4nasWnoW", PARTNERS),
