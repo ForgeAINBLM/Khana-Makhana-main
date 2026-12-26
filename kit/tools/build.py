@@ -18,7 +18,7 @@ def page(name, site, out, edits):
 HASH = "x=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(m+'\\n'+w)))].map(n=>n.toString(16).padStart(2,'0')).join('')"
 BRING = '<button class="btn alt" data-a="bring">Bring in from partner site</button>'
 shop = [
-    ("'https://claude.ai/artifact/LcEpoPjQSWKbug4nasWnoW#style-'+style()", "'%s'" % PARTNERS),
+    ("'https://claude.ai/artifact/LcEpoPjQSWKbug4nasWnoW#style-'+style()+'.'+(S.set.fest||'auto')", "'%s'" % PARTNERS),
     ("https://claude.ai/artifact/BdsbbeepNqiT9AZBkiyWb9", ADMIN), ("https://claude.ai/artifact/UfnwdNC1qTD41oLPfRLe8M", SHOP),
     (HASH, "x=await km.login(m,w)"),
     ("if(x!==KEY)$('le').textContent='No account matches that email and password.';else if(!boss)$('le').textContent='Open this page signed in to the owner’s Claude account, then log in again.';else openSheet('adminlink');return}",
